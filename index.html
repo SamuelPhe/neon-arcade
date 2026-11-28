@@ -11,9 +11,8 @@
   <meta property="og:url" content="https://samuelphe.github.io/neon-arcade/">
   <title>NEON ARCADE — Play Beyond</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="assets/pwa-icon.svg">
   <link rel="stylesheet" href="assets/css/style.css">
   <script defer src="assets/js/games.js"></script>
   <script defer src="assets/js/app.js"></script>
@@ -30,9 +29,18 @@
       <a href="#achievements">Achievements</a>
       <a href="#about">About</a>
     </nav>
-    <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="true">
-      <span class="sound-icon" aria-hidden="true">♪</span><span id="sound-label">SOUND ON</span>
-    </button>
+    <details class="audio-settings">
+      <summary class="sound-toggle"><span class="sound-icon" aria-hidden="true">♪</span><span id="sound-label">AUDIO</span><span class="audio-chevron" aria-hidden="true">⌄</span></summary>
+      <div class="audio-panel">
+        <div class="audio-panel-title">AUDIO SETTINGS <span>♪</span></div>
+        <button class="audio-option" id="sound-toggle" type="button" aria-pressed="true"><span>SOUND EFFECTS</span><b id="sound-state">ON</b></button>
+        <button class="audio-option" id="music-toggle" type="button" aria-pressed="false"><span>ARCADE MUSIC</span><b id="music-state">OFF</b></button>
+        <label class="volume-label" for="volume-control"><span>MASTER VOLUME</span><output id="volume-value">35%</output></label>
+        <input id="volume-control" class="volume-control" type="range" min="0" max="100" step="5" value="35">
+        <p class="audio-hint">Music starts after you press play. Audio is optional.</p>
+      </div>
+    </details>
+    <button class="install-button" id="install-button" type="button" hidden>INSTALL APP ↗</button>
   </header>
 
   <main id="home">
@@ -120,11 +128,11 @@
     <section class="about-section shell" id="about">
       <div class="about-mark">N<span>/</span>A</div>
       <div class="about-copy"><div class="eyebrow">03 / THE PROJECT</div><h2>SMALL GAMES.<br><span>BIG ENERGY.</span></h2><p>NEON ARCADE is a tiny browser arcade built for fun, friendly competition, and a little bit of nostalgia. No downloads. No installs. Just press play.</p></div>
-      <div class="about-meta"><span>BUILT FOR THE WEB</span><b>HTML · CSS · JS</b><span>MADE TO BE PLAYED</span><b>ANY DEVICE / ANY TIME</b></div>
+      <div class="about-meta"><span>DESIGNED &amp; DEVELOPED BY</span><a class="author-link" href="https://github.com/SamuelPhe" target="_blank" rel="noopener noreferrer">SAMUEL PHE ↗</a><span>BUILT FOR THE WEB</span><b>HTML · CSS · JS</b><span>MADE TO BE PLAYED</span><b>ANY DEVICE / ANY TIME</b></div>
     </section>
   </main>
 
-  <footer class="footer shell"><a class="brand footer-brand" href="#home"><span class="brand-mark"><span></span><span></span><span></span></span><span>NEON<span class="brand-light">ARCADE</span></span></a><span>© <span id="year"></span> — PRESS START, STAY CURIOUS.</span><a href="#home" class="back-top">BACK TO TOP ↑</a></footer>
+  <footer class="footer shell"><a class="brand footer-brand" href="#home"><span class="brand-mark"><span></span><span></span><span></span></span><span>NEON<span class="brand-light">ARCADE</span></span></a><span class="footer-credit">CRAFTED BY <a href="https://github.com/SamuelPhe" target="_blank" rel="noopener noreferrer">SAMUEL PHE ↗</a></span><span>© <span id="year"></span> — PRESS START, STAY CURIOUS.</span><a href="#home" class="back-top">BACK TO TOP ↑</a></footer>
 
   <div class="game-modal" id="game-modal" aria-hidden="true">
     <div class="modal-backdrop" data-close-modal></div>

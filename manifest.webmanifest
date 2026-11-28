@@ -1,0 +1,14 @@
+{
+  "name": "NEON ARCADE — Play Beyond",
+  "short_name": "NEON ARCADE",
+  "description": "Three mini-games. Personal bests. One neon arcade.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#090b14",
+  "theme_color": "#090b14",
+  "icons": [
+    { "src": "assets/pwa-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
