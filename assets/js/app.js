@@ -118,7 +118,7 @@
     $("#best-runner").textContent = String(state.scores.runner).padStart(3, "0");
     $("#best-memory").textContent = String(state.scores.memory).padStart(3, "0");
     $("#best-reflex").textContent = String(state.scores.reflex).padStart(3, "0");
-    $$("#[data-achievement]").forEach(item => {
+    $("[data-achievement]").forEach(item => {
       const isUnlocked = unlocked[item.dataset.achievement];
       item.classList.toggle("unlocked", isUnlocked);
       $(".achievement-lock", item).textContent = isUnlocked ? "UNLOCKED ✓" : "LOCKED";
