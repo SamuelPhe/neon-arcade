@@ -1,6 +1,6 @@
 (() => {
   const STORAGE_KEY = "neon-arcade-v1";
-  const defaults = { sound: true, music: false, volume: 35, plays: 0, scores: { runner: 0, memory: 0, reflex: 0 }, completedMemory: false, history: [] };
+  const defaults = { sound: true, volume: 35, plays: 0, scores: { runner: 0, memory: 0, reflex: 0 }, completedMemory: false, history: [] };
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 
@@ -10,7 +10,6 @@
       return {
         ...defaults,
         ...saved,
-        music: saved.music === true,
         volume: Number.isFinite(saved.volume) ? Math.min(100, Math.max(0, saved.volume)) : defaults.volume,
         scores: { ...defaults.scores, ...(saved.scores || {}) },
         history: Array.isArray(saved.history) ? saved.history : []
@@ -27,14 +26,11 @@
   let logoClickTimer;
   let audioContext = null;
   let masterGain = null;
-  let musicTimer = null;
-  let musicStep = 0;
   let installPrompt = null;
   const modal = $("#game-modal");
   const modalPanel = $(".modal-panel", modal);
   const stage = $("#game-stage");
   const soundButton = $("#sound-toggle");
-  const musicButton = $("#music-toggle");
   const volumeControl = $("#volume-control");
   const installButton = $("#install-button");
 
@@ -82,40 +78,6 @@
     oscillator.onended = () => { oscillator.disconnect(); envelope.disconnect(); };
   }
 
-  // Original synthesized arcade loop: no external audio files or network required.
-  function musicNote() {
-    if (!state.music || !audioContext || document.hidden) return;
-    const notes = [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880, 698.46, 523.25, 659.25, 783.99, 987.77, 880, 783.99, 659.25, 587.33];
-    const frequency = notes[musicStep % notes.length];
-    const now = audioContext.currentTime;
-    const oscillator = audioContext.createOscillator();
-    const envelope = audioContext.createGain();
-    oscillator.type = "triangle";
-    oscillator.frequency.setValueAtTime(frequency, now);
-    envelope.gain.setValueAtTime(.0001, now);
-    envelope.gain.exponentialRampToValueAtTime(.065, now + .025);
-    envelope.gain.exponentialRampToValueAtTime(.0001, now + .2);
-    oscillator.connect(envelope);
-    envelope.connect(masterGain);
-    oscillator.start(now);
-    oscillator.stop(now + .22);
-    oscillator.onended = () => { oscillator.disconnect(); envelope.disconnect(); };
-    musicStep += 1;
-  }
-
-  function startMusic() {
-    if (!state.music || musicTimer) return;
-    if (!ensureAudio()) return;
-    musicStep = 0;
-    musicNote();
-    musicTimer = setInterval(musicNote, 240);
-  }
-
-  function stopMusic() {
-    clearInterval(musicTimer);
-    musicTimer = null;
-  }
-
   function showToast(message) {
     const toast = $("#toast");
     toast.textContent = message;
@@ -133,6 +95,20 @@
     };
   }
 
+  function renderAudioSettings() {
+    soundButton.setAttribute("aria-pressed", String(state.sound));
+    $("#sound-state").textContent = state.sound ? "ON" : "OFF";
+    $("#sound-label").textContent = state.sound ? "AUDIO ON" : "AUDIO OFF";
+    $(".audio-settings > summary .sound-icon").textContent = state.sound ? "♪" : "×";
+
+    volumeControl.value = state.volume;
+    $("#volume-value").textContent = `${state.volume}%`;
+
+    if (masterGain) {
+      masterGain.gain.setTargetAtTime(state.volume / 100, audioContext.currentTime, .04);
+    }
+  }
+
   function renderStats() {
     const unlocked = achievements();
     const count = Object.values(unlocked).filter(Boolean).length;
@@ -142,20 +118,11 @@
     $("#best-runner").textContent = String(state.scores.runner).padStart(3, "0");
     $("#best-memory").textContent = String(state.scores.memory).padStart(3, "0");
     $("#best-reflex").textContent = String(state.scores.reflex).padStart(3, "0");
-    $$("[data-achievement]").forEach(item => {
+    $$("#[data-achievement]").forEach(item => {
       const isUnlocked = unlocked[item.dataset.achievement];
       item.classList.toggle("unlocked", isUnlocked);
       $(".achievement-lock", item).textContent = isUnlocked ? "UNLOCKED ✓" : "LOCKED";
     });
-    soundButton.setAttribute("aria-pressed", String(state.sound));
-    musicButton.setAttribute("aria-pressed", String(state.music));
-    $("#sound-state").textContent = state.sound ? "ON" : "OFF";
-    $("#music-state").textContent = state.music ? "ON" : "OFF";
-    $("#sound-label").textContent = state.sound ? "AUDIO ON" : "AUDIO OFF";
-    $(".sound-icon", soundButton.parentElement).textContent = state.sound ? "♪" : "×";
-    volumeControl.value = state.volume;
-    $("#volume-value").textContent = `${state.volume}%`;
-    if (masterGain) masterGain.gain.setTargetAtTime(state.volume / 100, audioContext.currentTime, .04);
   }
 
   function recordResult(gameId, score, result = {}) {
@@ -216,29 +183,20 @@
   soundButton.addEventListener("click", () => {
     state.sound = !state.sound;
     saveState();
-    renderStats();
-    playTone("click");
-  });
-
-  musicButton.addEventListener("click", () => {
-    state.music = !state.music;
-    saveState();
-    renderStats();
-    if (state.music) startMusic();
-    else stopMusic();
+    renderAudioSettings();
     playTone("click");
   });
 
   volumeControl.addEventListener("input", () => {
     state.volume = Number(volumeControl.value);
     saveState();
-    renderStats();
+    renderAudioSettings();
   });
 
   document.addEventListener("visibilitychange", () => {
     if (!audioContext) return;
     if (document.hidden) audioContext.suspend();
-    else if (state.music || state.sound) audioContext.resume();
+    else if (state.sound) audioContext.resume().catch(() => {});
   });
 
   // A small hidden surprise: click the brand mark five times.
@@ -284,10 +242,5 @@
 
   $("#year").textContent = new Date().getFullYear();
   renderStats();
-  if (state.music) {
-    // Browsers require a user gesture before starting audio after reload.
-    state.music = false;
-    saveState();
-    renderStats();
-  }
+  renderAudioSettings();
 })();

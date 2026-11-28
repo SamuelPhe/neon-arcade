@@ -1,4 +1,4 @@
-const CACHE_NAME = "neon-arcade-v2";
+const CACHE_NAME = "neon-arcade-v3";
 const BASE_PATH = new URL("./", self.location).pathname;
 const CORE_ASSETS = [
   BASE_PATH,
