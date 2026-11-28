@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b14">
+  <meta name="description" content="NEON ARCADE — a tiny collection of browser games. Play, chase high scores, and unlock achievements.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="NEON ARCADE — Play Beyond">
+  <meta property="og:description" content="Three mini-games. Personal bests. One neon arcade. Press play.">
+  <meta property="og:url" content="https://samuelphe.github.io/neon-arcade/">
+  <title>NEON ARCADE — Play Beyond</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script defer src="assets/js/games.js"></script>
+  <script defer src="assets/js/app.js"></script>
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="NEON ARCADE home">
+      <span class="brand-mark"><span></span><span></span><span></span></span>
+      <span>NEON<span class="brand-light">ARCADE</span></span>
+    </a>
+    <nav class="topnav" aria-label="Navigasi utama">
+      <a href="#games">Games</a>
+      <a href="#achievements">Achievements</a>
+      <a href="#about">About</a>
+    </nav>
+    <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="true">
+      <span class="sound-icon" aria-hidden="true">♪</span><span id="sound-label">SOUND ON</span>
+    </button>
+  </header>
+
+  <main id="home">
+    <section class="hero shell">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="live-dot"></span> INSERT COIN · START PLAYING</div>
+        <h1>PLAY<br><span>BEYOND</span><i>.</i></h1>
+        <p class="hero-description">A little arcade. A lot of challenges. Pick a game, beat your best score, and make every second count.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#games">EXPLORE GAMES <span aria-hidden="true">↘</span></a>
+          <div class="player-note"><span class="note-avatar">P1</span><span>PLAYER 01<br><b>READY TO PLAY</b></span></div>
+        </div>
+      </div>
+      <div class="hero-art" aria-label="Ilustrasi abstrak arcade neon">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="hero-sun"></div>
+        <div class="hero-grid"></div>
+        <div class="hero-cube"><span>Ｎ</span></div>
+        <div class="hero-coordinate coordinate-one">00°00' / PLAY<br>ANYWHERE / 001</div>
+        <div class="hero-coordinate coordinate-two">FIG. 001 / PLAY SYSTEM</div>
+        <div class="art-tag">NO<br>LIMITS<span>✳</span></div>
+      </div>
+      <div class="hero-index"><span>SCROLL TO EXPLORE</span><span class="index-line"></span><span>01 — 03</span></div>
+    </section>
+
+    <section class="stats-strip shell" aria-label="Statistik pemain">
+      <div class="stat-item"><span class="stat-label">TOTAL PLAYS</span><strong id="total-plays">00</strong></div>
+      <div class="stat-item"><span class="stat-label">BEST RUN</span><strong id="best-run">000</strong></div>
+      <div class="stat-item"><span class="stat-label">ACHIEVEMENTS</span><strong id="achievement-count">00<span class="stat-muted"> / 04</span></strong></div>
+      <div class="stat-message"><span class="tiny-cross">✳</span> YOUR NEXT HIGH SCORE<br>IS ONE GAME AWAY.</div>
+    </section>
+
+    <section class="games-section shell" id="games">
+      <div class="section-heading">
+        <div><div class="eyebrow">01 / THE ARCADE</div><h2>CHOOSE YOUR<br><span>CHALLENGE.</span></h2></div>
+        <p>Three ways to test your reflexes, memory, and focus. All games run right here in your browser.</p>
+      </div>
+      <div class="game-grid">
+        <article class="game-card card-runner">
+          <div class="card-topline"><span>GAME 001</span><span class="game-status"><i></i> READY</span></div>
+          <div class="game-visual runner-visual" aria-hidden="true">
+            <div class="visual-sun"></div><div class="runner-track"></div><div class="runner-obstacle obstacle-a"></div><div class="runner-obstacle obstacle-b"></div><div class="runner-player"></div><span class="visual-score">SCORE <b>00842</b></span>
+          </div>
+          <div class="game-info"><div><div class="game-type">ENDLESS RUNNER · REFLEX</div><h3>NEON<br>RUNNER<span>↗</span></h3></div><div class="card-best">BEST<br><b id="best-runner">000</b></div></div>
+          <p>Dodge the blocks. Keep moving. How far can you go?</p>
+          <button class="play-link" data-game="runner" type="button">PLAY GAME <span>→</span></button>
+        </article>
+
+        <article class="game-card card-memory">
+          <div class="card-topline"><span>GAME 002</span><span class="game-status"><i></i> READY</span></div>
+          <div class="game-visual memory-visual" aria-hidden="true">
+            <div class="memory-card memory-card-one">✳</div><div class="memory-card memory-card-two">✦</div><div class="memory-card memory-card-three">?</div><div class="memory-card memory-card-four">◈</div><div class="memory-card memory-card-five">?</div><div class="memory-card memory-card-six">⌁</div>
+            <span class="memory-caption">FIND THE PAIR</span>
+          </div>
+          <div class="game-info"><div><div class="game-type">MEMORY · CONCENTRATION</div><h3>MEMORY<br>FLIP<span>↗</span></h3></div><div class="card-best">BEST<br><b id="best-memory">000</b></div></div>
+          <p>Flip the cards, find every pair, and race the clock.</p>
+          <button class="play-link" data-game="memory" type="button">PLAY GAME <span>→</span></button>
+        </article>
+
+        <article class="game-card card-reaction">
+          <div class="card-topline"><span>GAME 003</span><span class="game-status"><i></i> READY</span></div>
+          <div class="game-visual reaction-visual" aria-hidden="true">
+            <div class="reaction-ring ring-one"></div><div class="reaction-ring ring-two"></div><div class="reaction-core">GO<span>!</span></div><div class="reaction-ms">0.214 SEC</div><div class="reaction-label">WAIT FOR GREEN</div>
+          </div>
+          <div class="game-info"><div><div class="game-type">REACTION · SPEED TEST</div><h3>REFLEX<br>LAB<span>↗</span></h3></div><div class="card-best">BEST<br><b id="best-reflex">000</b></div></div>
+          <p>Stay sharp. Wait for the signal. Tap as fast as you can.</p>
+          <button class="play-link" data-game="reflex" type="button">PLAY GAME <span>→</span></button>
+        </article>
+      </div>
+    </section>
+
+    <section class="achievement-section shell" id="achievements">
+      <div class="section-heading compact-heading">
+        <div><div class="eyebrow">02 / YOUR PROGRESS</div><h2>UNLOCK THE<br><span>UNKNOWN.</span></h2></div>
+        <p>Every great player starts somewhere. Collect badges as you play and push your limits.</p>
+      </div>
+      <div class="achievement-grid" id="achievement-grid">
+        <div class="achievement" data-achievement="first"><div class="achievement-icon">✳</div><div><b>FIRST CONTACT</b><span>Play your first game</span></div><span class="achievement-lock">LOCKED</span></div>
+        <div class="achievement" data-achievement="runner"><div class="achievement-icon">⌁</div><div><b>NO BRAKES</b><span>Score 30 in Neon Runner</span></div><span class="achievement-lock">LOCKED</span></div>
+        <div class="achievement" data-achievement="memory"><div class="achievement-icon">◈</div><div><b>SHARP MEMORY</b><span>Complete Memory Flip</span></div><span class="achievement-lock">LOCKED</span></div>
+        <div class="achievement" data-achievement="marathon"><div class="achievement-icon">⚡</div><div><b>MARATHON</b><span>Play 10 games</span></div><span class="achievement-lock">LOCKED</span></div>
+      </div>
+    </section>
+
+    <section class="about-section shell" id="about">
+      <div class="about-mark">N<span>/</span>A</div>
+      <div class="about-copy"><div class="eyebrow">03 / THE PROJECT</div><h2>SMALL GAMES.<br><span>BIG ENERGY.</span></h2><p>NEON ARCADE is a tiny browser arcade built for fun, friendly competition, and a little bit of nostalgia. No downloads. No installs. Just press play.</p></div>
+      <div class="about-meta"><span>BUILT FOR THE WEB</span><b>HTML · CSS · JS</b><span>MADE TO BE PLAYED</span><b>ANY DEVICE / ANY TIME</b></div>
+    </section>
+  </main>
+
+  <footer class="footer shell"><a class="brand footer-brand" href="#home"><span class="brand-mark"><span></span><span></span><span></span></span><span>NEON<span class="brand-light">ARCADE</span></span></a><span>© <span id="year"></span> — PRESS START, STAY CURIOUS.</span><a href="#home" class="back-top">BACK TO TOP ↑</a></footer>
+
+  <div class="game-modal" id="game-modal" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal></div>
+    <section class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-top"><div><span class="eyebrow" id="modal-kicker">GAME 001 / ARCADE</span><h2 id="modal-title">NEON RUNNER</h2></div><button class="modal-close" id="modal-close" type="button" aria-label="Tutup game">×</button></div>
+      <div id="game-stage" class="game-stage"></div>
+      <div class="modal-bottom"><span>ESC TO EXIT</span><span>YOUR SCORES ARE SAVED ON THIS DEVICE</span></div>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="secret-message" id="secret-message" aria-hidden="true"><span>✳</span> YOU FOUND THE SECRET LEVEL. NICE.</div>
+</body>
+</html>
